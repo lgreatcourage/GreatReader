@@ -1,0 +1,19 @@
+<RCC>
+    <qresource prefix="/">
+        <file>styles.qss</file>
+        <file alias="covers/default_book_cover.png">covers/default_book_cover.png</file>
+        <file alias="covers/default_books_cover.png">covers/default_books_cover.png</file>
+        <file alias="logo/app_logo.png">logo/app_logo.png</file>
+        <file alias="logo/logo.png">logo/logo.png</file>
+        <file alias="icon/rock_white.svg">icon/rock_white.svg</file>
+        <file alias="icon/unrock_white.svg">icon/unrock_white.svg</file>
+        <file alias="icon/close.svg">icon/close.svg</file>
+        <file alias="icon/minimize.svg">icon/minimize.svg</file>
+        <file alias="icon/maximize.svg">icon/maximize.svg</file>
+        <file alias="icon/recover.svg">icon/recover.svg</file>
+        <file alias="icon/add.svg">icon/add.svg</file>
+        <file alias="icon/setting.svg">icon/setting.svg</file>
+        <file alias="icon/return.svg">icon/return.svg</file>
+        <file alias="icon/search.svg">icon/search.svg</file>
+    </qresource>
+</RCC>

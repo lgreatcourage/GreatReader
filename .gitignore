@@ -1,0 +1,69 @@
+# Build outputs
+build/
+out/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+compile_commands.json
+*_autogen/
+*.qmlc
+*.jsc
+
+# Qt Creator / IDE
+.qtcreator/
+.vs/
+.vscode/
+.idea/
+*.user
+*.user.*
+*.autosave
+CMakeLists.txt.user
+*.pro.user
+*.pro.user.*
+*.qbs.user
+*.qbs.user.*
+
+# Compiled / binaries
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dylib
+*.dll
+*.exe
+*.app
+*.pdb
+*.ilk
+*.exp
+*.idb
+
+# Qt generated
+moc_*.cpp
+moc_*.h
+qrc_*.cpp
+ui_*.h
+*.qm
+
+# Local / OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.log
+*.tmp
+*.temp
+*.swp
+*~
+
+# Packaging / deploy
+*.dmg
+*.AppImage
+*.msi
+*.msix
+installer/
+
+# Misc
+.env
+.env.*
+*.local
