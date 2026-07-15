@@ -30,6 +30,9 @@ public:
     explicit MainWindow(QWidget *parent = nullptr);
     ~MainWindow() override;
 
+    /** 从托盘/第二实例启动时前置主窗口 */
+    void showMainWindowFromTray();
+
 protected:
     bool eventFilter(QObject *watched, QEvent *event) override;
     void changeEvent(QEvent *event) override;
@@ -51,7 +54,6 @@ private slots:
     void renameBook(const QString &internalBookPath);
     void moveBookToCollection(const QString &internalBookPath);
     void addBooksToFolder(const QString &folderPath);
-    void showMainWindowFromTray();
     void quitApplication();
 
 private:
