@@ -264,6 +264,26 @@ bool HotkeyManager::isBlacklisted(const QKeySequence &sequence, QString *reason)
         return true;
     }
 
+    // 阅读器本地翻页键（无修饰键）留给阅读区焦点，不可注册为全局桌面歌词热键
+    if (mods == Qt::NoModifier
+        || mods == Qt::KeypadModifier) {
+        switch (key) {
+        case Qt::Key_Left:
+        case Qt::Key_Right:
+        case Qt::Key_Up:
+        case Qt::Key_Down:
+        case Qt::Key_Space:
+        case Qt::Key_PageUp:
+        case Qt::Key_PageDown:
+            if (reason != nullptr) {
+                *reason = tr("方向键/空格/PageUp/PageDown 为阅读器本地翻页键（仅阅读区聚焦时生效），请使用带 Ctrl/Alt 的组合键");
+            }
+            return true;
+        default:
+            break;
+        }
+    }
+
     return false;
 }
 

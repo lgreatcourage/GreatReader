@@ -57,6 +57,7 @@ Desktop.ini
 *~
 
 # Packaging / deploy
+dist/
 *.dmg
 *.AppImage
 *.msi

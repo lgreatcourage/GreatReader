@@ -532,11 +532,15 @@ void SettingsPage::updateShortcutPreview()
     if (shortcutPreviewLabel != nullptr) {
         const ShortcutSettings &shortcuts = draftSettings.shortcuts;
         shortcutPreviewLabel->setText(tr(
-            "显示/隐藏桌面歌词：%1\n"
+            "【桌面歌词 · 全局】\n"
+            "显示/隐藏：%1\n"
             "下一段：%2\n"
             "上一段：%3\n"
             "自动滚动：%4\n\n"
-            "修改后请点击右下角“确定”保存，快捷键才会在阅读页生效。"
+            "【阅读器 · 仅聚焦时】\n"
+            "上一页：← ↑  /  下一页：→ ↓ 空格\n"
+            "（鼠标点入阅读区后生效，无需在此设置）\n\n"
+            "修改后请点击右下角“确定”保存。"
         ).arg(shortcuts.toggleLyric.toString(QKeySequence::NativeText),
               shortcuts.nextSlice.toString(QKeySequence::NativeText),
               shortcuts.prevSlice.toString(QKeySequence::NativeText),

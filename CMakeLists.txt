@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.19)
 project(GreatReader LANGUAGES CXX)
 
-find_package(Qt6 6.5 REQUIRED COMPONENTS Core Widgets Svg LinguistTools)
+find_package(Qt6 6.5 REQUIRED COMPONENTS Core Widgets Svg LinguistTools Concurrent Network)
 
 qt_standard_project_setup()
 
@@ -43,6 +43,8 @@ target_link_libraries(GreatReader
         Qt::Core
         Qt::Widgets
         Qt::Svg
+        Qt::Concurrent
+        Qt::Network
 )
 
 if (TARGET ZLIB::ZLIB)

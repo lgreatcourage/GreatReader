@@ -4,8 +4,30 @@
 #include "iconutils.h"
 
 #include <QApplication>
+#include <QLocalServer>
+#include <QLocalSocket>
 #include <QLocale>
 #include <QTranslator>
+
+namespace {
+
+constexpr char kSingleInstanceServer[] = "GreatReader_SingleInstance_v1";
+
+bool notifyRunningInstance()
+{
+    QLocalSocket socket;
+    socket.connectToServer(QLatin1String(kSingleInstanceServer));
+    if (!socket.waitForConnected(300)) {
+        return false;
+    }
+    socket.write("activate\n");
+    socket.flush();
+    socket.waitForBytesWritten(300);
+    socket.disconnectFromServer();
+    return true;
+}
+
+} // namespace
 
 int main(int argc, char *argv[])
 {
@@ -15,6 +37,20 @@ int main(int argc, char *argv[])
     a.setApplicationVersion("1.0.0");
     // 关闭主窗口后仍可保留托盘与桌面歌词
     a.setQuitOnLastWindowClosed(false);
+
+    // 已有实例：激活窗口后退出，避免重复打开
+    if (notifyRunningInstance()) {
+        return 0;
+    }
+
+    QLocalServer::removeServer(QLatin1String(kSingleInstanceServer));
+    QLocalServer singleInstanceServer;
+    if (!singleInstanceServer.listen(QLatin1String(kSingleInstanceServer))) {
+        // 启动竞态：另一进程抢先监听，转发激活后退出
+        if (notifyRunningInstance()) {
+            return 0;
+        }
+    }
 
     const QIcon appLogoIcon = loadAppLogoIcon();
     if (!appLogoIcon.isNull()) {
@@ -32,7 +68,15 @@ int main(int argc, char *argv[])
             break;
         }
     }
+
     MainWindow w;
+    QObject::connect(&singleInstanceServer, &QLocalServer::newConnection, &w, [&]() {
+        while (QLocalSocket *client = singleInstanceServer.nextPendingConnection()) {
+            client->deleteLater();
+            w.showMainWindowFromTray();
+        }
+    });
+
     w.show();
     return QCoreApplication::exec();
 }

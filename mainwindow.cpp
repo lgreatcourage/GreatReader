@@ -465,6 +465,10 @@ MainWindow::MainWindow(QWidget *parent)
             this, &MainWindow::addBooksToFolder);
     connect(myReader, &MyReader::requestHomePage,
             this, &MainWindow::showHomePage);
+    connect(myReader, &MyReader::requestActivateReader, this, [this]() {
+        ui->stackedWidget->setCurrentWidget(myReader);
+        showMainWindowFromTray();
+    });
     connect(settingsPage, &SettingsPage::requestHomePage,
             this, &MainWindow::showHomePage);
     connect(settingsPage, &SettingsPage::settingsApplied,

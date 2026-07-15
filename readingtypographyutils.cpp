@@ -207,12 +207,19 @@ void applyReadingTypographyToBrowser(QTextBrowser *browser,
         "%1 {"
         "  background-color: %2;"
         "  border: none;"
+        "  color: %3;"
+        "  font-family: '%4';"
+        "  font-size: %5px;"
         "  selection-background-color: rgba(212, 184, 150, 120);"
         "}"
         "%1 QAbstractScrollArea::viewport {"
         "  background-color: %2;"
         "}"
-    ).arg(widgetSelector, background));
+    ).arg(widgetSelector,
+          background,
+          colors.text,
+          settings.fontFamily,
+          QString::number(settings.fontSize)));
 
     QPalette palette = browser->palette();
     palette.setColor(QPalette::Base, QColor(colors.background));
@@ -226,12 +233,37 @@ void applyReadingTypographyToBrowser(QTextBrowser *browser,
 
     const QString plainText = plainTextOverride.isEmpty() ? browser->toPlainText() : plainTextOverride;
     const bool refreshingExistingContent = plainTextOverride.isEmpty();
+    // 大文件不要再走「逐行带 style 的 HTML」：体积与排版成本会被放大很多倍。
+    constexpr int kRichFormatCharLimit = 80000;
+    const int lineHeightPx = qMax(settings.fontSize,
+                                  qRound(settings.fontSize * settings.lineHeight));
 
     QScrollBar *scrollBar = browser->verticalScrollBar();
     const int scrollValue = scrollBar != nullptr ? scrollBar->value() : 0;
 
+    QFont font(settings.fontFamily);
+    font.setPixelSize(settings.fontSize);
+
     browser->blockSignals(true);
-    browser->setHtml(buildReadingHtmlFromPlainText(plainText, settings));
+    if (browser->document() != nullptr) {
+        browser->document()->setDefaultFont(font);
+    }
+    browser->setPlainText(plainText);
+
+    if (plainText.size() <= kRichFormatCharLimit && browser->document() != nullptr) {
+        QTextCursor cursor(browser->document());
+        cursor.beginEditBlock();
+        cursor.select(QTextCursor::Document);
+        QTextBlockFormat blockFormat;
+        blockFormat.setLineHeight(lineHeightPx, QTextBlockFormat::FixedHeight);
+        blockFormat.setBottomMargin(settings.paragraphSpacing);
+        QTextCharFormat charFormat;
+        charFormat.setForeground(QColor(colors.text));
+        charFormat.setFont(font);
+        cursor.mergeBlockFormat(blockFormat);
+        cursor.mergeCharFormat(charFormat);
+        cursor.endEditBlock();
+    }
     browser->blockSignals(false);
 
     if (refreshingExistingContent && scrollBar != nullptr) {
